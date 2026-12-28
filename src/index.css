@@ -1,0 +1,327 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #182954;
+  --color-secondary: #14868a;
+  --color-accent: #427136;
+  --color-ink: #0f1c3d;
+  --color-tint-blue: #e8f3f4;
+  --color-tint-green: #eef4e8;
+  --color-tint-navy: #e9ecf4;
+  --font-display: "Roboto Condensed", "Arial Narrow", sans-serif;
+  --font-body: "Poppins", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  margin: 0;
+}
+
+/* ---------- scroll reveal (fadeInUp) ---------- */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 36px, 0);
+  transition:
+    opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  will-change: opacity, transform;
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+.reveal-fade {
+  transform: none;
+}
+
+/* ---------- eyebrow label ---------- */
+.lead-in {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  color: var(--color-secondary);
+  font-weight: 500;
+}
+
+/* ---------- pill buttons ---------- */
+.pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  border-radius: 100px;
+  padding: 0.95rem 2rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.125rem;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  border: 0;
+  isolation: isolate;
+  transition:
+    transform 0.3s ease,
+    background-color 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.pill:hover {
+  transform: translateY(-2px);
+}
+.pill .arrow {
+  transition: transform 0.3s ease;
+}
+.pill:hover .arrow {
+  transform: translateX(4px);
+}
+.pill-primary {
+  background: var(--color-primary);
+  color: #fff;
+}
+.pill-primary:hover {
+  background: var(--color-accent);
+  box-shadow: 0 10px 24px -10px rgba(24, 41, 84, 0.55);
+}
+.pill-green {
+  background: var(--color-accent);
+  color: #fff;
+}
+.pill-green:hover {
+  background: var(--color-primary);
+  box-shadow: 0 10px 24px -10px rgba(24, 41, 84, 0.55);
+}
+.pill-white {
+  background: #fff;
+  color: var(--color-primary);
+}
+.pill-white:hover {
+  background: var(--color-tint-blue);
+}
+/* "donate" style: gradient ring that fades in on hover */
+.pill-ring {
+  background: transparent;
+  color: #fff;
+}
+.pill-ring::before,
+.pill-ring::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 100px;
+  transition: opacity 0.3s ease;
+}
+.pill-ring::after {
+  padding: 3px;
+  background: #fff;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.pill-ring:hover::after {
+  background: linear-gradient(90deg, #8bc34a, #1fb5b9 50%, #ffffff);
+}
+.pill-ring-dark {
+  color: var(--color-primary);
+}
+.pill-ring-dark::after {
+  background: var(--color-primary);
+}
+.pill-ring-dark:hover::after {
+  background: linear-gradient(90deg, #427136, #14868a 55%, #182954);
+}
+
+/* link with underline slide */
+.text-link {
+  position: relative;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--color-primary);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.text-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  height: 2px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0.3);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+.text-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* ---------- nav ---------- */
+.nav-link {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  padding: 0.5rem 0;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* ---------- keyframes ---------- */
+@keyframes zoomFadeLoop {
+  0% {
+    transform: scale(0.82);
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.12);
+    opacity: 0;
+  }
+}
+@keyframes plusing {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.35);
+  }
+}
+@keyframes drawPath {
+  from {
+    stroke-dashoffset: var(--len, 3000);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes floatY {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+@keyframes slideFade {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ringPulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+.ring-loop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: zoomFadeLoop 5s ease-in-out infinite;
+}
+.bubble {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: plusing 8s ease-in-out infinite;
+}
+.draw-path {
+  stroke-dasharray: var(--len, 3000);
+  stroke-dashoffset: var(--len, 3000);
+}
+.is-in .draw-path,
+.draw-path.is-in {
+  animation: drawPath 3.2s ease forwards;
+}
+.float-y {
+  animation: floatY 7s ease-in-out infinite;
+}
+.tab-panel {
+  animation: slideFade 0.6s ease both;
+}
+
+/* tilt */
+.tilt {
+  transition: transform 0.25s ease-out;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* card image zoom */
+.zoom-img img {
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.zoom-img:hover img {
+  transform: scale(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .ring-loop,
+  .bubble,
+  .float-y {
+    animation: none;
+  }
+}
